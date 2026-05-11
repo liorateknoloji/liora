@@ -1,0 +1,57 @@
+/* src/css/ContactCta.css */
+
+.contact-cta {
+  padding: 70px 0;
+  background: #e5353a; /*#1f3a8a*/
+}
+
+.contact-cta-inner {
+  max-width: 1320px;
+  padding: 0 20px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-cta-inner h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.contact-cta-inner p {
+  margin: 0 auto 18px;
+  max-width: 760px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.contact-cta-btn {
+  background: #ffffff;
+  color: black; /*1f3a8a*/
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.contact-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+}
+
+/* RESPONSIVE */
+@media (max-width: 560px) {
+  .contact-cta {
+    padding: 54px 0;
+  }
+
+  .contact-cta-inner h2 {
+    font-size: 20px;
+  }
+}

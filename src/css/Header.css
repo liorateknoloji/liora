@@ -1,0 +1,292 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-dark),
+    var(--color-bg-dark-2)
+  );
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   HEADER İÇ YAPI
+========================= */
+.header-inner {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 24px;
+  transition:
+    height 0.3s ease,
+    padding 0.3s ease;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-text {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: font-size 0.3s ease;
+}
+
+/* =========================
+   NAV (DESKTOP)
+========================= */
+.nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    font-size 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+/* alt çizgi efekti */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* React Router Link'ler */
+.nav .nav-link {
+  text-decoration: none;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+}
+.nav .nav-link:hover {
+  text-decoration: none;
+}
+
+/* =========================
+   CTA BUTTON
+========================= */
+.cta-btn {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-soft);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* =========================
+   ALT ÇİZGİ
+========================= */
+.header-line {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-primary),
+    transparent
+  );
+}
+
+/* =========================
+   SCROLL KÜÇÜLME EFEKTİ
+========================= */
+.header-scrolled .header-inner {
+  height: 60px;
+  padding: 0 22px;
+}
+
+.header-scrolled .logo-text {
+  font-size: 26px;
+}
+
+.header-scrolled .nav-link {
+  font-size: 14px;
+}
+
+.header-scrolled .cta-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+/* =========================
+   LOGO Link reset
+========================= */
+.logo .logo-text {
+  text-decoration: none;
+  color: var(--color-text);
+}
+.logo .logo-text:hover {
+  text-decoration: none;
+}
+.logo .logo-text:visited {
+  color: var(--color-text);
+}
+
+/* =========================================================
+   ✅ MOBILE DROPDOWN (SADECE MOBİLDE GÖRÜNECEK)
+========================================================= */
+.mobile-services {
+  display: none; /* desktop'ta yok */
+  position: relative;
+  flex: 1;
+  justify-content: center;
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-soft);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.mobile-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.burger {
+  width: 18px;
+  height: 14px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.burger span {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-text);
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
+}
+
+/* X animasyonu */
+.mobile-menu-btn.open .burger span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.mobile-menu-btn.open .burger span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-btn.open .burger span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobile-menu-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 220px;
+
+  background: rgba(8, 10, 16, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 8px;
+
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.mobile-menu.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mobile-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.mobile-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .nav {
+    display: none; /* ✅ mobilde desktop nav gizli */
+  }
+
+  .mobile-services {
+    display: flex; /* ✅ mobilde hamburger görünür */
+  }
+
+  .cta-btn {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+
+  .logo-text {
+    font-size: 1.4rem;
+  }
+
+  /* çok dar ekranda yazıyı kapat */
+  @media (max-width: 380px) {
+    .mobile-menu-text {
+      display: none;
+    }
+  }
+}

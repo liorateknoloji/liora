@@ -1,0 +1,104 @@
+/* src/css/ProductsSection.css */
+
+.products {
+  background: #f6f7fb;
+  padding: 70px 0 90px;
+}
+
+.products-inner {
+  max-width: 1320px;
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.products-head {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.products-head h2 {
+  margin: 0 0 10px;
+  font-size: 36px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: black; /*1f3a8a*/
+}
+
+.products-head p {
+  margin: 0;
+  font-size: 16px;
+  color: #1c1c1c;
+  opacity: 0.85;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.p-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 20px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
+}
+
+.p-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(31, 58, 138, 0.08);
+  border: 1px solid rgba(31, 58, 138, 0.18);
+}
+
+.p-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.p-icon {
+  color: #e5353a; /* #1f3a8a react-icons rengi buradan gelir */
+}
+
+.p-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #121212;
+}
+
+.p-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #2a2a2a;
+  opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-head h2 {
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,23 @@
+/* src/index.css */
+
+:root {
+  --color-bg-dark: #e5353a; /*#0b0f16*/
+  --color-bg-dark-2: #070a0f; /*#070a0f*/
+
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.85);
+
+  --color-primary: #e5353a; /*#1e3a8a #1e3a8a*/
+  --color-primary-hover: #2748b5;
+
+  --color-border-soft: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
